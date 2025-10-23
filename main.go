@@ -23,7 +23,7 @@ var (
 	days        int
 	limit       int
 	minInterval int
-	deleted     bool
+	all         bool
 )
 
 type dirInfo struct {
@@ -55,7 +55,7 @@ func init() {
 	flag.IntVar(&days, "days", 3, "Number of days to look back")
 	flag.IntVar(&limit, "limit", 5, "Maximum number of directories to process")
 	flag.IntVar(&minInterval, "interval", 30, "Minimum interval in minutes between history entries to show")
-	flag.BoolVar(&deleted, "deleted", false, "Show only entries whose original file no longer exists")
+	flag.BoolVar(&all, "all", false, "Show all entries (including those whose original file still exists)")
 }
 
 func main() {
@@ -108,7 +108,7 @@ func main() {
 			entryPath := path.Join(p.dirpath, e.ID)
 			original := normalizePath(p.resource)
 
-			if deleted {
+			if !all {
 				_, err := os.Stat(original)
 				if err == nil {
 					continue
